@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+:root {
+  --brand-gold: #E0BC52;
+  --brand-gold-soft: #F2DB96;
+  --brand-gold-dim: rgba(224, 188, 82, 0.34);
+  --velvet-top: #2B1322;
+  --velvet-mid: #3E1B2F;
+  --velvet-bottom: #1A1121;
+  --glass-bg: rgba(20, 16, 22, 0.44);
+  --glass-bg-elevated: rgba(24, 20, 26, 0.52);
+  --ink-primary: #FAF3E8;
+  --ink-secondary: rgba(250, 243, 232, 0.8);
+  --ink-muted: rgba(250, 243, 232, 0.58);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: linear-gradient(155deg, var(--velvet-top) 0%, var(--velvet-mid) 52%, var(--velvet-bottom) 100%);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  #root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  button,
+  a {
+    outline: none;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    box-shadow: 0 0 0 2px rgba(224, 188, 82, 0.7), 0 0 18px rgba(224, 188, 82, 0.25);
+  }
+}
+
+/* Font families driven by direction */
+.font-editorial-ar {
+  font-family: 'Amiri', 'Cairo', Georgia, serif;
+}
+
+.font-body-ar {
+  font-family: 'Cairo', 'Amiri', system-ui, -apple-system, sans-serif;
+}
+
+.font-editorial-en {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-body-en {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+/* Safe-area spacing helpers for iPhone notch / Dynamic Island & Android gesture bars */
+.safe-hud-pad {
+  padding-top: max(0.875rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
+  padding-left: max(0.875rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.875rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-overlay-pad {
+  padding-top: max(4.25rem, calc(env(safe-area-inset-top, 0px) + 3.85rem));
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* True Luxury Glassmorphism Surface (zero overflow outside bounds) */
+.glass-surface {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(168%);
+  -webkit-backdrop-filter: blur(20px) saturate(168%);
+  border: 1px solid rgba(232, 198, 102, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.16),
+    inset 0 -1px 0 rgba(224, 188, 82, 0.08),
+    0 24px 56px rgba(10, 6, 12, 0.54);
+}
+
+/* Specular gold-to-transparent inner rim strictly inside element box */
+.glass-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(240, 212, 138, 0.45) 0%,
+    rgba(212, 175, 55, 0.16) 40%,
+    rgba(255, 255, 255, 0.06) 70%,
+    rgba(212, 175, 55, 0.24) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-pill {
+  position: relative;
+  background: rgba(20, 16, 22, 0.46);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(232, 198, 102, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 236, 0.16),
+    0 12px 32px rgba(10, 6, 12, 0.42);
+}
+
+.glass-chamber {
+  background: rgba(14, 10, 16, 0.42);
+  border: 1px solid rgba(232, 198, 102, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 236, 0.08);
+}
+
+/* Champagne-gold frosted action button */
+.glass-gold-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(224, 188, 82, 0.32) 0%,
+    rgba(196, 154, 48, 0.22) 50%,
+    rgba(238, 212, 142, 0.3) 100%
+  );
+  border: 1px solid rgba(238, 212, 142, 0.6);
+  color: #FAF4E6;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.38),
+    0 10px 28px rgba(10, 6, 12, 0.42),
+    0 0 24px rgba(224, 188, 82, 0.16);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.glass-gold-btn:hover {
+  border-color: rgba(248, 228, 168, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.52),
+    0 14px 34px rgba(10, 6, 12, 0.5),
+    0 0 32px rgba(224, 188, 82, 0.3);
+  transform: translateY(-1px);
+}
+
+.glass-gold-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Subtle secondary glass button */
+.glass-ghost-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 198, 102, 0.32);
+  color: #F4EAD8;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-ghost-btn:hover {
+  background: rgba(224, 188, 82, 0.14);
+  border-color: rgba(238, 212, 142, 0.58);
+}
+
+.glass-ghost-btn:active {
+  transform: scale(0.985);
+}
+
+/* Gentle sheen pass on luxury CTA */
+.glass-gold-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 245, 214, 0.22),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.glass-gold-btn:hover::after {
+  left: 160%;
+}
+
+/* Compositor-only gentle entrance animations */
+@keyframes overlayFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-overlay-in {
+  animation: overlayFadeUp 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-overlay-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .glass-gold-btn::after {
+    display: none;
+  }
+}

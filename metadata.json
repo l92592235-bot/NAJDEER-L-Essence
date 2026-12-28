@@ -1,0 +1,6 @@
+{
+  "name": "NAJDEER — L'Essence",
+  "description": "An interactive luxury haute parfumerie experience for NAJDEER (نَـجْـدِيـر) crafted in dark obsidian glassmorphism with fluid perfume physics and synthesized crystal acoustics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
